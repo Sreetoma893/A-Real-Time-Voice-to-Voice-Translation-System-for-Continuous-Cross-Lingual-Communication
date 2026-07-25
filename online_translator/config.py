@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-WEBAPP_ROOT = PROJECT_ROOT / "online_translator" / "webapp"
+WEBAPP_ROOT = PROJECT_ROOT / "webapp"
 
 
 @dataclass(frozen=True)
