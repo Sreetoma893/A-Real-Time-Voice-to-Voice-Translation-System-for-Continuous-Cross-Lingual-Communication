@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>Realtime Translation</title>
+  <script>
+    if (window.location.protocol === "file:") {
+      window.location.replace("http://127.0.0.1:8010/realtime.html");
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="modal-backdrop is-hidden" id="rt-warning-modal" role="alertdialog" aria-modal="true" aria-labelledby="rt-warning-title">
+    <div class="modal-card surface">
+      <p class="eyebrow">Input Warning</p>
+      <h3 id="rt-warning-title">Headphone not detected</h3>
+      <p class="modal-text" id="rt-warning-text">Headphone is not connected. Please choose the Inbuilt option.</p>
+      <button class="primary-btn" id="rt-warning-close" type="button">Okay</button>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <main class="layout">
+      <section class="workspace-section surface realtime-shell" id="realtime">
+        <nav class="section-nav" aria-label="Realtime navigation">
+          <a href="/index.html">Workspace</a>
+          <a href="#realtime">Realtime Translation</a>
+        </nav>
+
+        <div class="workspace-head">
+          <div class="workspace-title">
+            <div class="brand">
+              <div class="brand-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div>
+                <p class="eyebrow">Live Speech To Speech</p>
+                <h1>Realtime Translation</h1>
+              </div>
+            </div>
+            <p class="lead">
+              Speak continuously and hear translated voice output in the selected target language.
+            </p>
+          </div>
+
+          <div class="workspace-tools">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme">
+              <span class="theme-icon sun-logo" aria-hidden="true"></span>
+              <span class="theme-toggle-track">
+                <span class="theme-toggle-thumb"></span>
+              </span>
+              <span class="theme-icon moon-logo" aria-hidden="true"></span>
+            </button>
+            <div class="status-pill" id="realtime-status">Checking browser support...</div>
+          </div>
+        </div>
+
+        <div class="realtime-controls">
+          <label class="field">
+            <span>Live recognition mode</span>
+            <select id="rt-engine-mode">
+              <option value="backend" selected>Backend live</option>
+              <option value="browser">Browser speech</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Input device</span>
+            <select id="rt-input-device">
+              <option value="headphone">Headphone</option>
+              <option value="inbuilt" selected>Inbuilt</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Input language</span>
+            <select id="rt-source-lang">
+              <option value="en">English</option>
+              <option value="bn">Bangla</option>
+              <option value="hi">Hindi</option>
+              <option value="as">Assamese</option>
+              <option value="auto">Auto Detect</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Output language</span>
+            <select id="rt-target-lang">
+              <option value="en">English</option>
+              <option value="bn">Bangla</option>
+              <option value="hi" selected>Hindi</option>
+              <option value="as">Assamese</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Output voice</span>
+            <select id="rt-voice-style">
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="realtime-note surface">
+          <strong>Live setup note:</strong> Both modes now avoid the old recorded audio chunk flow. <code>Backend live</code> keeps the same fast browser speech capture, then uses the online backend pipeline for translation and voice output so it behaves like browser speech without the old delay.
+        </div>
+
+        <div class="realtime-actions">
+          <button class="primary-btn" id="rt-start-btn" type="button">Start Live Translation</button>
+          <button class="ghost-btn" id="rt-stop-btn" type="button">Stop</button>
+          <button class="ghost-btn" id="rt-export-btn" type="button">Export Session</button>
+          <div class="status-pill realtime-pill" id="rt-session-mode">Idle</div>
+        </div>
+
+        <div class="realtime-metrics">
+          <article class="metric-card">
+            <span>Segments</span>
+            <strong id="rt-segment-count">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>Queue</span>
+            <strong id="rt-queue-count">0</strong>
+          </article>
+          <article class="metric-card metric-wide">
+            <span>Input device in use</span>
+            <strong id="rt-input-label">Browser default microphone</strong>
+          </article>
+        </div>
+
+        <div class="realtime-grid">
+          <section class="realtime-panel surface">
+            <div class="panel-title">
+              <p class="eyebrow">Live Input</p>
+              <h3>Input Box</h3>
+            </div>
+            <textarea class="stream-box stream-textarea" id="rt-transcript-stream" readonly spellcheck="false">Waiting for speech...</textarea>
+          </section>
+
+          <section class="realtime-panel surface">
+            <div class="panel-title">
+              <p class="eyebrow">Live Output</p>
+              <h3>Output Box</h3>
+            </div>
+            <textarea class="stream-box stream-textarea" id="rt-translation-stream" readonly spellcheck="false">Translated speech will appear here.</textarea>
+          </section>
+        </div>
+
+        <section class="realtime-panel surface">
+          <div class="panel-title">
+            <p class="eyebrow">Activity</p>
+            <h3>Continuous Session Log</h3>
+          </div>
+          <div class="stream-log" id="rt-activity-log">Session is idle.</div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="realtime.js?v=20260418f"></script>
+</body>
+</html>

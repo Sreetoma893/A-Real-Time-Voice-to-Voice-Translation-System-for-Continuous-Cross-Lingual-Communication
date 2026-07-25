@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>NeuralBridge Online</title>
+  <script>
+    if (window.location.protocol === "file:") {
+      window.location.replace("http://127.0.0.1:8010/");
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <a class="sticky-realtime" href="/realtime.html">Realtime Translation</a>
+
+    <main class="layout">
+      <section class="workspace-section surface" id="workspace">
+        <nav class="section-nav" aria-label="Page sections">
+          <a href="#workspace">Workspace</a>
+          <a href="#pipeline">Pipeline</a>
+        </nav>
+
+        <div class="workspace-head">
+          <div class="workspace-title">
+            <div class="brand">
+              <div class="brand-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div>
+                <p class="eyebrow">Connected Research Interface</p>
+                <h1>NeuralBridge Online</h1>
+              </div>
+            </div>
+            <p class="lead">
+              Translate text and voice in a focused multilingual workspace with daylight and nightlight modes.
+            </p>
+          </div>
+
+          <div class="workspace-tools">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme">
+              <span class="theme-icon sun-logo" aria-hidden="true"></span>
+              <span class="theme-toggle-track">
+                <span class="theme-toggle-thumb"></span>
+              </span>
+              <span class="theme-icon moon-logo" aria-hidden="true"></span>
+            </button>
+            <div class="status-pill" id="capability-status">Checking browser support...</div>
+          </div>
+        </div>
+
+        <div class="workspace-actions">
+          <button class="primary-btn" id="demo-fill" type="button">Run Sample Translation</button>
+          <button class="ghost-btn" id="swap-btn" type="button">Swap Languages</button>
+          <button class="sample-chip" type="button" data-sample-text="ami tomake onek dhonnobad" data-sample-source="auto" data-sample-target="en">Bangla sample</button>
+          <button class="sample-chip" type="button" data-sample-text="main aaj ghar jaldi jaunga" data-sample-source="auto" data-sample-target="bn">Hindi sample</button>
+          <button class="sample-chip" type="button" data-sample-text="moi etiya kamot asi" data-sample-source="auto" data-sample-target="en">Assamese sample</button>
+        </div>
+
+        <div class="workspace-meta">
+          <section class="hero-preview">
+            <div class="preview-head">
+              <span class="preview-pill">Live Preview</span>
+              <span class="preview-online">Connected</span>
+            </div>
+            <p class="preview-label">Current focus</p>
+            <p class="preview-source" id="hero-source-preview">শুভ সকাল</p>
+            <p class="preview-target" id="hero-target-preview">good morning</p>
+          </section>
+
+          <section class="hero-metrics">
+            <article class="metric-card">
+              <span>Workspace</span>
+              <strong id="workspace-status">Ready</strong>
+            </article>
+            <article class="metric-card">
+              <span>Mode</span>
+              <strong id="runtime-mode">Text</strong>
+            </article>
+            <article class="metric-card metric-wide">
+              <span>Latency</span>
+              <strong id="latency-value">0 ms</strong>
+              <div class="latency-track">
+                <span id="latency-bar"></span>
+              </div>
+            </article>
+          </section>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="console surface">
+            <div class="panel-title">
+              <p class="eyebrow">Control Deck</p>
+              <h3>Translation Workspace</h3>
+            </div>
+
+            <div class="language-row">
+              <label class="field">
+                <span>Source language</span>
+                <select id="source-lang">
+                  <option value="auto">Auto Detect</option>
+                  <option value="en">English</option>
+                  <option value="bn">Bangla</option>
+                  <option value="hi">Hindi</option>
+                  <option value="as">Assamese</option>
+                  <option value="fr">French</option>
+                  <option value="es">Spanish</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Target language</span>
+                <select id="target-lang">
+                  <option value="en">English</option>
+                  <option value="bn">Bangla</option>
+                  <option value="hi" selected>Hindi</option>
+                  <option value="as">Assamese</option>
+                  <option value="fr">French</option>
+                  <option value="es">Spanish</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field field-large">
+              <span>Input text or browser speech transcript</span>
+              <textarea id="input-text" placeholder="Type something like: ami bhalo, thanks for helping me"></textarea>
+            </label>
+
+            <div class="button-row">
+              <button class="primary-btn" id="translate-btn" type="button">Translate Now</button>
+              <button class="ghost-btn" id="listen-btn" type="button">Use Voice Input</button>
+            </div>
+
+            <div class="micro-tags">
+              <span>auto-detect</span>
+              <span>online translation</span>
+              <span>voice playback</span>
+              <span>memory correction</span>
+            </div>
+          </section>
+
+          <section class="result-panel surface">
+            <div class="panel-title">
+              <p class="eyebrow">Output Surface</p>
+              <h3>Translated Result</h3>
+            </div>
+
+            <div class="output-box" id="output-text">Your translated text will appear here.</div>
+
+            <div class="button-row">
+              <button class="ghost-btn" id="speak-btn" type="button">Speak Output</button>
+              <button class="ghost-btn" id="copy-btn" type="button">Copy</button>
+            </div>
+
+            <label class="field">
+              <span>Improve the translation</span>
+              <textarea id="correction-text" placeholder="Edit the translation here if you want this project to remember a better version."></textarea>
+            </label>
+
+            <button class="ghost-btn full-width" id="teach-btn" type="button">Save To Translation Memory</button>
+          </section>
+        </div>
+
+        <section class="history-panel surface">
+          <div class="panel-title history-title">
+            <div>
+              <p class="eyebrow">Recent Work</p>
+              <h3>Translation History</h3>
+            </div>
+            <button class="ghost-btn" id="clear-history-btn" type="button">Clear History</button>
+          </div>
+          <div class="history-list" id="history-list">No saved translation history yet.</div>
+        </section>
+      </section>
+
+      <section class="pipeline-grid" id="pipeline">
+        <article class="pipeline-card surface">
+          <p class="eyebrow">Stage 01</p>
+          <h3>Input</h3>
+        </article>
+        <article class="pipeline-card surface">
+          <p class="eyebrow">Stage 02</p>
+          <h3>Translate</h3>
+        </article>
+        <article class="pipeline-card surface">
+          <p class="eyebrow">Stage 03</p>
+          <h3>Output</h3>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="main_simple.js?v=20260405c"></script>
+</body>
+</html>
