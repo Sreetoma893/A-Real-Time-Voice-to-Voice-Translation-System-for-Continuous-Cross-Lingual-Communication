@@ -1,4 +1,5 @@
 # NeuralBridge Online Translator (project_online)
+gunicorn
 #
 # Main app (translator_online.py CLI + webapp_server_online.py web server)
 # uses ONLY the Python standard library:
