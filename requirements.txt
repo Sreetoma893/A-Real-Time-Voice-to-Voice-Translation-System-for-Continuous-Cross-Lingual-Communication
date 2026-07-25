@@ -1,0 +1,20 @@
+# NeuralBridge Online Translator (project_online)
+#
+# Main app (translator_online.py CLI + webapp_server_online.py web server)
+# uses ONLY the Python standard library:
+#   urllib, http.server, ssl, socket, json, argparse, time,
+#   difflib, functools, pathlib, dataclasses
+#
+# So there is nothing to install for the core app to run.
+# No entries needed below for normal use.
+
+# ---------------------------------------------------------------
+# OPTIONAL - only required if you also run the experimental
+# websocket live-streaming scripts (s.py / ws_stream_server.py /
+# tempCodeRunnerFile.py). These are NOT used by webapp_server_online.py
+# and are not required for the main CLI or web app to work.
+# Uncomment the lines below only if you plan to run those scripts:
+#
+# websockets
+# aiohttp
+# numpy
