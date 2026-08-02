@@ -12,7 +12,7 @@ WEBAPP_ROOT = PROJECT_ROOT / "webapp"
 @dataclass(frozen=True)
 class AppConfig:
     host: str = os.getenv("ONLINE_TRANSLATOR_HOST", "0.0.0.0")
-    port: int = int(os.getenv("ONLINE_TRANSLATOR_PORT", "8010"))
+    port: int = int(os.getenv("ONLINE_TRANSLATOR_PORT", os.getenv("PORT", "8010")))
     certfile: str = os.getenv("ONLINE_TRANSLATOR_CERTFILE", "")
     keyfile: str = os.getenv("ONLINE_TRANSLATOR_KEYFILE", "")
     request_timeout_seconds: float = 12.0
