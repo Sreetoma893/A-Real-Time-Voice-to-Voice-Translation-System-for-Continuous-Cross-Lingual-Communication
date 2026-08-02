@@ -47,7 +47,16 @@ For mobile or another device on the same Wi-Fi, open:
 
 If the phone still cannot connect, allow Python through Windows Defender Firewall for private networks.
 
-## Run With HTTPS For Mobile Voice
+## Deploy On Render
+
+Use these settings for a Python web service:
+
+- Build command: `pip install -r requirements.txt`
+- Start command: `python webapp_server_online.py`
+
+Render provides the `PORT` environment variable automatically, and the app uses it when deployed.
+
+## Run With Local HTTPS For Mobile Voice
 
 Generate a local self-signed certificate:
 
@@ -71,5 +80,6 @@ Then open:
 
 - This project uses an online Google Translate web endpoint, so internet access is required for live translation.
 - The realtime page now avoids the old recorded-chunk backend capture flow. `Backend live` and `Browser speech` both use live browser speech capture, while translation and voice output stay online.
-- Saved corrections are stored locally in `translation_memory_online.json`.
+- Saved corrections are stored locally during runtime and are excluded from GitHub by `.gitignore`.
 - Browser voice recognition depends on browser support and may use the browser's online speech service.
+- Note: Realtime voice mode works best on desktop/laptop browsers. Mobile browsers may limit continuous microphone capture, speech recognition, or audio playback.
