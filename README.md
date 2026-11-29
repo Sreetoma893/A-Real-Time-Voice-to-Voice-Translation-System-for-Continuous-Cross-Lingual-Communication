@@ -298,7 +298,6 @@ The application uses the environment-provided port when running in a deployment 
 - [ ] Add more robust audio-streaming capabilities.
 - [ ] Introduce speaker-aware translation.
 - [ ] Improve mobile browser compatibility.
-- [ ] Add conversation history and export functionality.
 - [ ] Integrate locally hosted ASR, translation, and TTS models for offline operation.
 - [ ] Enhance deployment scalability and reliability.
 
